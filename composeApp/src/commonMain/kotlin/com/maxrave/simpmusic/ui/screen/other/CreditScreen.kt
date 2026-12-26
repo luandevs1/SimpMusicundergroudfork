@@ -105,15 +105,21 @@ fun CreditScreen(
     ) {
         Spacer(modifier = Modifier.height(30.dp))
 
-        // App icon
-        Image(
-            painter = painterResource(Res.drawable.underground_mark),
-            contentDescription = "App Icon",
-            modifier =
-                Modifier
-                    .size(150.dp)
-                    .clip(CircleShape),
-        )
+        // Native text mark: Android's Compose resource loader does not support SVG drawables.
+        Box(
+            modifier = Modifier
+                .size(150.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "UNDERGROUND",
+                style = typo().titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Black,
+            )
+        }
 
         Spacer(modifier = Modifier.height(30.dp))
 
