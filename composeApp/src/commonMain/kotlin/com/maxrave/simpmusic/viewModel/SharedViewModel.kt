@@ -1831,6 +1831,11 @@ class SharedViewModel(
         packageName: String,
         signingCerts: List<String>,
     ) {
+        // SimpFork Underground is an intentionally redistributed, separately branded GPL fork.
+        // Its application ID is deliberately different from the upstream official package.
+        // Do not mistake that expected package ID for an unauthorized repackaged SimpMusic build.
+        if (packageName == "com.luandevs.simpfork") return
+
         if (packageName !in Config.OFFICIAL_PACKAGE_NAMES) {
             _isOfficialBuild.value = false
             return
