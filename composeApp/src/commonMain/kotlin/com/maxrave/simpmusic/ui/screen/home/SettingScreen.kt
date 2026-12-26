@@ -20,7 +20,6 @@
 package com.maxrave.simpmusic.ui.screen.home
 
 import simpmusic.composeapp.generated.resources.underground_icon_name
-import simpmusic.composeapp.generated.resources.underground_mark
 import simpmusic.composeapp.generated.resources.underground_credit_title
 import simpmusic.composeapp.generated.resources.underground_credit_subtitle
 
