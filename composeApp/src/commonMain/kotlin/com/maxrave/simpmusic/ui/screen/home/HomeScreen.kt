@@ -1191,12 +1191,22 @@ private fun UndergroundBrandBanner() {
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(
-            painter = painterResource(Res.drawable.underground_mark),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.size(88.dp).clip(RoundedCornerShape(12.dp)),
-        )
+        // Keep the Underground banner native on Android; Compose's Android resource
+        // loader does not support SVG drawables.
+        Box(
+            modifier = Modifier
+                .size(88.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(Color(0xFF30362A)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "U",
+                style = MaterialTheme.typography.displayLarge,
+                color = Color(0xFFE0D7C3),
+                fontWeight = FontWeight.Black,
+            )
+        }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = "SIMP FORK / STREET AUDIO",
