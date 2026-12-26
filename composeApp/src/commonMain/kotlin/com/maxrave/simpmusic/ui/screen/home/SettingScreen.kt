@@ -19,6 +19,11 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import simpmusic.composeapp.generated.resources.underground_icon_name
+import simpmusic.composeapp.generated.resources.underground_mark
+import simpmusic.composeapp.generated.resources.underground_credit_title
+import simpmusic.composeapp.generated.resources.underground_credit_subtitle
+
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import simpmusic.composeapp.generated.resources.android_auto_summary_none
 import simpmusic.composeapp.generated.resources.android_auto
