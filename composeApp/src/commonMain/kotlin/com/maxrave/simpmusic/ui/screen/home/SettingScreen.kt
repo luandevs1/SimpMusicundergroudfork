@@ -1070,8 +1070,7 @@ fun SettingScreen(
                                 )
                             },
                         )
-                        // Android only: the launcher entry is an activity-alias the app switches, and
-                        // Desktop keeps its packaged icon, so there currentAppIcon() is null and the row is gone.
+                        // Show this row only on platforms that support alternate app icons; Desktop keeps its packaged icon.
                         val appIcon = remember { currentAppIcon() }
                         appIcon?.let { current ->
                             val appIconOptions =
