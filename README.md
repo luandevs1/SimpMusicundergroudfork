@@ -264,3 +264,10 @@ This project is tested with BrowserStack
 *This project is a part of SimpMusic.org Open-source project by me [maxrave-dev](https://github.com/maxrave-dev)*  
   
 <!-- GitAds-Verify: 9788276LHF131ESPL12SWLJ8LACOJE89 -->
+
+
+## SimpFork Underground credits
+
+- Underground fork customization and project direction: **Luan** — [Instagram @luan._.henrique123](https://www.instagram.com/luan._.henrique123/)
+- Original project: **SimpMusic by maxrave-dev and contributors**. This fork is based on SimpMusic and retains its GPL-3.0 license and required notices.
+- Source repository: [SimpFork Underground](https://github.com/luandevs1/SimpMusicundergroudfork)
