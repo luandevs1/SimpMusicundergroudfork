@@ -1382,6 +1382,7 @@
     <string name="replay_mix">Replay Mix</string>
     <string name="replay_mix_subtitle">Your most played lately · updated daily</string>
     <string name="app_icon_title">App icon</string>
+    <string name="underground_icon_name">Underground</string>
     <string name="app_icon_liquid_glass">Liquid Glass</string>
     <string name="app_icon_old_school">Old-school</string>
     <string name="app_icon_minimalism_light">Minimalism Light</string>
