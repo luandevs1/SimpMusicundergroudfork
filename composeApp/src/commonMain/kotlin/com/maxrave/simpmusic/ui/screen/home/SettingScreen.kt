@@ -1076,7 +1076,11 @@ fun SettingScreen(
                         appIcon?.let { current ->
                             val appIconOptions =
                                 listOf(
-                                    Triple(AppIconStyle.LIQUID_GLASS, stringResource(Res.string.app_icon_liquid_glass), Res.drawable.app_icon_option_liquid_glass),
+                                    Triple(
+                                        AppIconStyle.LIQUID_GLASS,
+                                        if (getPlatform() == Platform.Android) stringResource(Res.string.underground_icon_name) else stringResource(Res.string.app_icon_liquid_glass),
+                                        if (getPlatform() == Platform.Android) Res.drawable.underground_mark else Res.drawable.app_icon_option_liquid_glass,
+                                    ),
                                     Triple(AppIconStyle.OLD_SCHOOL, stringResource(Res.string.app_icon_old_school), Res.drawable.app_icon_option_old_school),
                                     Triple(AppIconStyle.MINIMALISM_LIGHT, stringResource(Res.string.app_icon_minimalism_light), Res.drawable.app_icon_option_minimalism_light),
                                     Triple(AppIconStyle.MINIMALISM_DARK, stringResource(Res.string.app_icon_minimalism_dark), Res.drawable.app_icon_option_minimalism_dark),
