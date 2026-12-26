@@ -19,7 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
-import simpmusic.composeapp.generated.resources.underground_mark
 
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
