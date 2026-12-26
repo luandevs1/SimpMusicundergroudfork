@@ -1,27 +1,20 @@
-<div align="center"> <img src="https://raw.githubusercontent.com/maxrave-dev/SimpMusic/dev/fastlane/metadata/android/en-US/images/featureGraphic.png"> 
-<h1>SimpMusic</h1> A FOSS YouTube Music client for Android, iOS and Desktop with many features from<br>Spotify, SponsorBlock, ReturnYouTubeDislike using Compose Multiplatform to develop.  
-<br> 
-<h3>SimpMusic is now available on iOS</h3>  
-<br>  
-<a href="https://github.com/maxrave-dev/SimpMusic/releases"><img src="https://img.shields.io/github/v/release/maxrave-dev/SimpMusic"></a> <a href="https://github.com/maxrave-dev/SimpMusic/releases"><img src="https://img.shields.io/github/downloads/maxrave-dev/SimpMusic/total"></a> <br> <br> <a href="https://trendshift.io/repositories/13482" target="_blank"><img src="https://trendshift.io/api/badge/repositories/13482" alt="maxrave-dev%2FSimpMusic | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>  
-<br>  
-<br>  
-<a href="https://www.producthunt.com/products/simpmusic/reviews?utm_source=badge-product_rating&utm_medium=badge&utm_source=badge-simpmusic" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/product_rating.svg?product_id=903836&theme=dark" alt="SimpMusic - A&#0032;FOSS&#0032;YouTube&#0032;Music&#0032;client&#0032;for&#0032;Android&#0032;with&#0032;many&#0032;features | Product Hunt" style="width: 242px; height: 108px;" width="242" height="108" /></a>  
-<br> <h4>Download</h4> <a href="https://apt.izzysoft.de/packages/com.maxrave.simpmusic/"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" width="200"></a> <a href="https://f-droid.org/en/packages/com.maxrave.simpmusic/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" width="200"></a> <a href="https://www.openapk.net/simpmusic/com.maxrave.simpmusic/"><img src="https://www.openapk.net/images/openapk-badge.png" width="200"></a> <a href="https://github.com/maxrave-dev/SimpMusic/releases"><img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" width="200"></a> <br><sub>On vivo phones, install <code>SimpMusic-full-vivo-*.apk</code> from <a href="https://github.com/maxrave-dev/SimpMusic/releases">Releases</a> for Origin Island and the music widget. It installs as a separate app and can't sit next to Spotify.</sub>  
-<h4>Nightly Build</h4> <a href="https://www.simpmusic.org/download/nightly"><img src="https://github.com/maxrave-dev/SimpMusic/actions/workflows/android.yml/badge.svg"></a><br/> <a href="https://www.simpmusic.org/download/nightly"><img src="https://raw.githubusercontent.com/NeoApplications/Neo-Backup/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" width="200"></a> <br>  
-<br>  
-<a href="https://apps.apple.com/app/id6813831686"><img src="https://github.com/maxrave-dev/SimpMusic/blob/dev/asset/kaout-banner.png?raw=true" alt="kaout: karaoke out of anything playing, from the maker of SimpMusic" width="800"></a>  
-</div>   
+<div align="center">
+  <h1>SimpFork Underground</h1>
+  <p><strong>Skate culture. Graffiti attitude. Music without the noise.</strong></p>
+  <p>An independent, Android-first underground-themed fork based on the open-source SimpMusic project.</p>
+</div>
 
-> [kotlin-footguns](https://github.com/maxrave-dev/kotlin-footguns) — the Kotlin, Compose Multiplatform and desktop JVM traps this project ran into the hard way. Star it if it saves you a night.  
-  
-## Help & feedback
+> This repository is a modified fork, not the official SimpMusic release. The original project and upstream code are by [maxrave-dev and contributors](https://github.com/maxrave-dev/SimpMusic). Original license notices and GPL-3.0 obligations are retained.
 
-[Discord](https://discord.gg/Rq5tWVM9Hg) · [GitHub Issues](https://github.com/maxrave-dev/SimpMusic/issues) · [Reddit](https://www.reddit.com/r/simpmusic_app/)
+## Direction
 
-In the app, open **Help & feedback** from the Home profile menu or at the top of Settings.
+SimpFork Underground brings an old-school skateboarding and street-art identity to the music player: distressed print, deck graphics, monster artwork, sticker-like details and graffiti-inspired typography. The interface remains focused on music controls, readability and everyday use.
 
-## Features ✨️      
+**Visual direction and fork customization:** Luan — [Instagram @luan._.henrique123](https://www.instagram.com/luan._.henrique123/).
+
+## Upstream feature set
+
+      
 - Play music from YouTube Music or YouTube for free, without ads and in the background  
 - Available on iOS now (NEW)  
 - ListenBrainz scrobbling in every build, and scrobbles made offline are sent once you are back online (NEW)  
@@ -266,8 +259,8 @@ This project is tested with BrowserStack
 <!-- GitAds-Verify: 9788276LHF131ESPL12SWLJ8LACOJE89 -->
 
 
-## SimpFork Underground credits
+## Credits
 
-- Underground fork customization and project direction: **Luan** — [Instagram @luan._.henrique123](https://www.instagram.com/luan._.henrique123/)
-- Original project: **SimpMusic by maxrave-dev and contributors**. This fork is based on SimpMusic and retains its GPL-3.0 license and required notices.
-- Source repository: [SimpFork Underground](https://github.com/luandevs1/SimpMusicundergroudfork)
+- Fork direction and customization: **Luan** — [Instagram @luan._.henrique123](https://www.instagram.com/luan._.henrique123/)
+- Upstream project: **SimpMusic by maxrave-dev and contributors** — [original repository](https://github.com/maxrave-dev/SimpMusic)
+- This fork retains the original license notices and GPL-3.0 obligations.
