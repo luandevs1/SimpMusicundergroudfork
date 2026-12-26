@@ -87,6 +87,9 @@ android {
 
     buildTypes {
         release {
+            // Use the runner's standard debug key for installable FOSS test builds.
+            // A stable release keystore can be configured later for upgrade continuity.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
