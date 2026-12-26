@@ -42,6 +42,7 @@ import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -53,11 +54,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.maxrave.domain.extension.now
 import com.maxrave.simpmusic.expect.openUrl
@@ -103,7 +106,7 @@ fun CreditScreen(
 
         // App icon
         Image(
-            painter = painterResource(Res.drawable.app_icon),
+            painter = painterResource(Res.drawable.underground_mark),
             contentDescription = "App Icon",
             modifier =
                 Modifier
@@ -127,6 +130,57 @@ fun CreditScreen(
             fontSize = scaledSp(13),
         )
 
+        // Underground fork identity and creator credit.
+        Surface(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 25.dp),
+            color = Color(0xFF1B1E18),
+            shape = RoundedCornerShape(18.dp),
+            tonalElevation = 0.dp,
+        ) {
+            Column(modifier = Modifier.padding(18.dp)) {
+                Text(
+                    text = "SIMP FORK / STREET AUDIO",
+                    color = Color(0xFFB9A783),
+                    style = typo().labelSmall,
+                    letterSpacing = 1.5.sp,
+                )
+                Spacer(modifier = Modifier.height(5.dp))
+                Text(
+                    text = "UNDERGROUND",
+                    color = Color(0xFFE0D7C3),
+                    style = typo().titleLarge,
+                    fontSize = scaledSp(27),
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.5.sp,
+                )
+                Text(
+                    text = "SKATE CULTURE  •  GRAFFITI  •  SOUND",
+                    color = Color(0xFFB87958),
+                    style = typo().labelSmall,
+                    letterSpacing = 0.8.sp,
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = stringResource(Res.string.underground_credit_subtitle),
+                    color = Color(0xFFE0D7C3),
+                    style = typo().bodyMedium,
+                )
+                TextButton(
+                    onClick = { openUrl("https://www.instagram.com/luan._.henrique123/") },
+                ) {
+                    Text(stringResource(Res.string.underground_credit_instagram))
+                }
+                Text(
+                    text = stringResource(Res.string.based_on_simpmusic),
+                    color = Color(0xFFB9A783),
+                    style = typo().bodySmall,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
+
+        // Original SimpMusic developer attribution, retained separately.
         // Developer - clickable, opens dev blog
         Text(
             text = stringResource(Res.string.maxrave_dev),
