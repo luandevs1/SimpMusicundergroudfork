@@ -1181,95 +1181,142 @@ fun HomeScreen(
 
 @Composable
 private fun UndergroundBrandBanner() {
+    val ink = Color(0xFF171914)
+    val bone = Color(0xFFE0D6BD)
+    val clay = Color(0xFFB87552)
+    val fadedOlive = Color(0xFF85815A)
+
     Box(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 15.dp)
-                .height(194.dp)
-                .clip(RoundedCornerShape(20.dp))
+                .padding(horizontal = 12.dp)
+                .height(218.dp)
+                .clip(RoundedCornerShape(5.dp))
                 .background(
                     Brush.linearGradient(
-                        listOf(
-                            Color(0xFF292B21),
-                            Color(0xFF353326),
-                            Color(0xFF171A16),
-                        ),
+                        listOf(Color(0xFF39382D), Color(0xFF24251F), Color(0xFF11130F)),
                     ),
                 ),
     ) {
+        // Rough spray-paint marks and worn poster scratches, drawn natively in Compose.
+        androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(218.dp)) {
+            val marks = listOf(
+                Offset(size.width * 0.08f, size.height * 0.20f),
+                Offset(size.width * 0.18f, size.height * 0.77f),
+                Offset(size.width * 0.87f, size.height * 0.17f),
+                Offset(size.width * 0.93f, size.height * 0.76f),
+                Offset(size.width * 0.55f, size.height * 0.90f),
+            )
+            marks.forEachIndexed { index, point ->
+                drawCircle(
+                    color = if (index % 2 == 0) clay.copy(alpha = 0.48f) else bone.copy(alpha = 0.28f),
+                    radius = (3 + index * 1.5f).dp.toPx(),
+                    center = point,
+                )
+            }
+            for (i in 0..8) {
+                val x = size.width * (0.04f + i * 0.115f)
+                drawLine(
+                    color = bone.copy(alpha = 0.10f),
+                    start = Offset(x, size.height * 0.04f),
+                    end = Offset(x - 18.dp.toPx(), size.height * 0.96f),
+                    strokeWidth = 1.dp.toPx(),
+                )
+            }
+            drawLine(
+                color = clay.copy(alpha = 0.72f),
+                start = Offset(size.width * 0.03f, size.height * 0.84f),
+                end = Offset(size.width * 0.44f, size.height * 0.72f),
+                strokeWidth = 4.dp.toPx(),
+            )
+        }
+
+        Text(
+            text = "UG",
+            modifier =
+                Modifier
+                    .align(Alignment.CenterEnd)
+                    .padding(end = 18.dp)
+                    .graphicsLayer { rotationZ = -12f },
+            color = clay.copy(alpha = 0.92f),
+            fontWeight = FontWeight.Black,
+            fontSize = 112.sp,
+            letterSpacing = (-13).sp,
+            maxLines = 1,
+        )
         UndergroundDeckArt(
             modifier =
                 Modifier
                     .align(Alignment.CenterEnd)
-                    .padding(end = 8.dp)
-                    .size(164.dp),
+                    .padding(end = 24.dp, top = 8.dp)
+                    .size(132.dp),
         )
+
         Column(
             modifier =
                 Modifier
-                    .fillMaxWidth(0.68f)
+                    .fillMaxWidth(0.72f)
                     .align(Alignment.CenterStart)
-                    .padding(start = 18.dp, top = 16.dp, bottom = 16.dp),
+                    .padding(start = 16.dp, top = 15.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.Center,
         ) {
+            Text(
+                text = "SIMP FORK  /  TAPE 01",
+                color = fadedOlive,
+                fontWeight = FontWeight.Black,
+                fontSize = 9.sp,
+                letterSpacing = 2.sp,
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = "UNDERGROUND",
+                modifier = Modifier.graphicsLayer { rotationZ = -3f },
+                color = bone,
+                fontWeight = FontWeight.Black,
+                fontSize = 29.sp,
+                letterSpacing = (-1.8).sp,
+                maxLines = 1,
+            )
             Box(
                 modifier =
                     Modifier
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(Color(0xFFA96F50))
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                        .padding(top = 2.dp)
+                        .background(clay)
+                        .padding(horizontal = 7.dp, vertical = 3.dp),
             ) {
                 Text(
-                    text = "SIMP FORK / TAPE 01",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF191B16),
+                    text = "GRAFFITI  /  SKATE  /  SOUND",
+                    color = ink,
                     fontWeight = FontWeight.Black,
-                    fontSize = 9.sp,
-                    letterSpacing = 1.sp,
+                    fontSize = 8.sp,
+                    letterSpacing = 0.7.sp,
+                    maxLines = 1,
                 )
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(10.dp))
             Text(
-                text = "UNDERGROUND",
-                style = MaterialTheme.typography.headlineMedium,
-                color = Color(0xFFE0D6BD),
-                fontWeight = FontWeight.Black,
-                fontSize = 27.sp,
-                letterSpacing = (-1.2).sp,
-                maxLines = 1,
-            )
-            Text(
-                text = "STREET AUDIO",
-                style = MaterialTheme.typography.labelMedium,
-                color = Color(0xFFAAA47A),
+                text = "NOT MADE TO FIT IN.",
+                color = bone.copy(alpha = 0.78f),
                 fontWeight = FontWeight.Bold,
-                letterSpacing = 3.sp,
-            )
-            Spacer(Modifier.height(7.dp))
-            Text(
-                text = "SKATE  •  GRAFFITI  •  SOUND",
-                style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFFE0D6BD).copy(alpha = 0.82f),
                 fontSize = 9.sp,
-                letterSpacing = 0.4.sp,
-                maxLines = 1,
+                letterSpacing = 1.2.sp,
             )
         }
+
         Text(
-            text = "NO CLEAN LINES",
+            text = "STREET TAPE • 001",
             modifier =
                 Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = 15.dp, bottom = 12.dp)
-                    .clip(RoundedCornerShape(3.dp))
-                    .background(Color(0xFF777553))
-                    .padding(horizontal = 6.dp, vertical = 3.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = Color(0xFF191B16),
+                    .padding(end = 10.dp, bottom = 9.dp)
+                    .graphicsLayer { rotationZ = -4f }
+                    .background(fadedOlive)
+                    .padding(horizontal = 7.dp, vertical = 4.dp),
+            color = ink,
             fontWeight = FontWeight.Black,
             fontSize = 8.sp,
-            letterSpacing = 0.5.sp,
+            letterSpacing = 0.8.sp,
         )
     }
 }
