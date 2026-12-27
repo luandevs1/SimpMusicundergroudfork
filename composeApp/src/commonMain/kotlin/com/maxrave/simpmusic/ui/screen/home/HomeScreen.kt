@@ -116,6 +116,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -1179,54 +1180,96 @@ fun HomeScreen(
 
 @Composable
 private fun UndergroundBrandBanner() {
-    Row(
+    Box(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 15.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(Color(0xFF1B1E18))
-                .padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalAlignment = Alignment.CenterVertically,
+                .height(194.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(
+                    Brush.linearGradient(
+                        listOf(
+                            Color(0xFF292B21),
+                            Color(0xFF353326),
+                            Color(0xFF171A16),
+                        ),
+                    ),
+                ),
     ) {
-        // Keep the Underground banner native on Android; Compose's Android resource
-        // loader does not support SVG drawables.
-        Box(
-            modifier = Modifier
-                .size(88.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF30362A)),
-            contentAlignment = Alignment.Center,
+        UndergroundDeckArt(
+            modifier =
+                Modifier
+                    .align(Alignment.CenterEnd)
+                    .padding(end = 8.dp)
+                    .size(164.dp),
+        )
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth(0.68f)
+                    .align(Alignment.CenterStart)
+                    .padding(start = 18.dp, top = 16.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.Center,
         ) {
-            Text(
-                text = "U",
-                style = MaterialTheme.typography.displayLarge,
-                color = Color(0xFFE0D7C3),
-                fontWeight = FontWeight.Black,
-            )
-        }
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = "SIMP FORK / STREET AUDIO",
-                style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFFB9A783),
-                fontWeight = FontWeight.Bold,
-            )
+            Box(
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(Color(0xFFA96F50))
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = "SIMP FORK / TAPE 01",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xFF191B16),
+                    fontWeight = FontWeight.Black,
+                    fontSize = 9.sp,
+                    letterSpacing = 1.sp,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = "UNDERGROUND",
-                style = MaterialTheme.typography.headlineSmall,
-                color = Color(0xFFE0D7C3),
+                style = MaterialTheme.typography.headlineMedium,
+                color = Color(0xFFE0D6BD),
                 fontWeight = FontWeight.Black,
+                fontSize = 27.sp,
+                letterSpacing = (-1.2).sp,
                 maxLines = 1,
             )
             Text(
-                text = "SKATE CULTURE  •  GRAFFITI  •  SOUND",
+                text = "STREET AUDIO",
+                style = MaterialTheme.typography.labelMedium,
+                color = Color(0xFFAAA47A),
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 3.sp,
+            )
+            Spacer(Modifier.height(7.dp))
+            Text(
+                text = "SKATE  •  GRAFFITI  •  SOUND",
                 style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFFB87958),
+                color = Color(0xFFE0D6BD).copy(alpha = 0.82f),
+                fontSize = 9.sp,
+                letterSpacing = 0.4.sp,
                 maxLines = 1,
             )
         }
+        Text(
+            text = "NO CLEAN LINES",
+            modifier =
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 15.dp, bottom = 12.dp)
+                    .clip(RoundedCornerShape(3.dp))
+                    .background(Color(0xFF777553))
+                    .padding(horizontal = 6.dp, vertical = 3.dp),
+            style = MaterialTheme.typography.labelSmall,
+            color = Color(0xFF191B16),
+            fontWeight = FontWeight.Black,
+            fontSize = 8.sp,
+            letterSpacing = 0.5.sp,
+        )
     }
 }
 
