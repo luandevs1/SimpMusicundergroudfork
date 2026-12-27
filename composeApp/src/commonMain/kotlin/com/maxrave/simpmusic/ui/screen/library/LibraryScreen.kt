@@ -486,11 +486,18 @@ fun LibraryScreen(
     ) {
         TopAppBar(
             title = {
-                Text(
-                    text = stringResource(Res.string.library),
-                    style = typo().titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
+                Column(verticalArrangement = Arrangement.Center) {
+                    Text(
+                        text = "STREET ARCHIVE",
+                        style = typo().labelSmall,
+                        color = Color(0xFFA97758),
+                    )
+                    Text(
+                        text = stringResource(Res.string.library),
+                        style = typo().titleMedium,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                }
             },
             colors =
                 TopAppBarDefaults.topAppBarColors(
