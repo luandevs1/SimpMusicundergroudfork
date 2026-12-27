@@ -36,6 +36,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.MarqueeAnimationMode
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -576,6 +577,11 @@ fun NowPlayingContentSpotify(
                                                                 alpha = 0.6f,
                                                             ),
                                                         ambientColor = Color.Transparent,
+                                                    )
+                                                    .border(
+                                                        width = 3.dp,
+                                                        color = Color(0xFFA96F50),
+                                                        shape = ArtworkShape,
                                                     ),
                                         ) {
                                             AsyncImage(
@@ -883,6 +889,11 @@ fun NowPlayingContentSpotify(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center,
                         ) {
+                            Text(
+                                text = "UNDERGROUND  /  SIDE A",
+                                style = typo().labelSmall,
+                                color = Color(0xFFC08A63),
+                            )
                             Text(
                                 text =
                                     stringResource(
