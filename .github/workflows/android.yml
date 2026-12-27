@@ -2,6 +2,9 @@ name: Build SimpFork Underground (FOSS)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - underground/no-forced-update-and-credits
 
 permissions:
   contents: read
@@ -34,7 +37,7 @@ jobs:
       - name: Build release APK
         run: ./gradlew androidApp:assembleRelease
 
-      - name: Upload unsigned FOSS APK
+      - name: Upload installable FOSS APK
         uses: actions/upload-artifact@v4
         with:
           name: simpfork-underground-foss-apk
